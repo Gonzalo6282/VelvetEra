@@ -63,7 +63,7 @@ extension PaywallService {
 
 enum AppLinks {
     /// Filled in once the App Store record exists.
-    static let appStoreID = "0"  // set once the App Store record exists
+    static let appStoreID = "6845735809"
     static let appStore = URL(string: "https://apps.apple.com/app/id\(appStoreID)")!
     static let terms = URL(string: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/")!
     static let privacy = URL(string: "https://slice-of-life.uk/velvet-era/privacy/")!
