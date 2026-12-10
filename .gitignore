@@ -1,0 +1,21 @@
+.DS_Store
+xcuserdata/
+*.xcuserstate
+DerivedData/
+build/
+.build/
+.spm/
+.swiftpm/
+*.xcarchive
+*.ipa
+*.dSYM
+*.dSYM.zip
+
+# Secrets: never commit (they live in the private VelvetEra-docs repo, secrets/)
+Secrets.plist
+Secrets.xcconfig
+GoogleService-Info.plist
+*.p8
+*.p12
+*.mobileprovision
+.env

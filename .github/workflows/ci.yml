@@ -1,0 +1,74 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: macos-26
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Cache Swift packages
+        uses: actions/cache@v4
+        with:
+          path: .spm
+          key: spm-${{ hashFiles('VelvetEra/VelvetEra.xcodeproj/project.pbxproj') }}
+          restore-keys: spm-
+
+      # Same Xcode as Gonzalo's Mac (26.1.x); Firebase 12.19 needs it.
+      - name: Select Xcode 26.1
+        run: |
+          XC=$(ls -d /Applications/Xcode_26.1*.app | grep -v -i beta | sort -V | tail -1)
+          echo "DEVELOPER_DIR=$XC/Contents/Developer" >> "$GITHUB_ENV"
+          echo "::notice title=Xcode::$(basename "$XC")"
+
+      - name: VelvetKit tests
+        run: |
+          mkdir -p logs
+          swift test --package-path VelvetEra/Packages/VelvetKit 2>&1 | tee logs/velvetkit-tests.log
+          exit ${PIPESTATUS[0]}
+
+      - name: Build app (Debug, simulator)
+        if: success() || failure()
+        run: |
+          mkdir -p logs
+          b() { xcodebuild build -project VelvetEra/VelvetEra.xcodeproj -scheme VelvetEra -configuration Debug \
+              -destination 'generic/platform=iOS Simulator' -clonedSourcePackagesDirPath .spm CODE_SIGNING_ALLOWED=NO > logs/build-debug.log 2>&1; }
+          if ! b; then
+            if grep -q -E "is not installed|No simulator runtime" logs/build-debug.log; then
+              xcodebuild -downloadPlatform iOS > logs/download.log 2>&1 || true
+              b || true
+            fi
+          fi
+          grep -E "error:" logs/build-debug.log | sort -u | head -30 | while IFS= read -r l; do echo "::error title=build::$l"; done
+          grep -q "\*\* BUILD SUCCEEDED \*\*" logs/build-debug.log
+
+      - name: Build app (Release, device)
+        if: success()
+        run: |
+          xcodebuild build -project VelvetEra/VelvetEra.xcodeproj -scheme VelvetEra -configuration Release \
+            -destination 'generic/platform=iOS' -clonedSourcePackagesDirPath .spm CODE_SIGNING_ALLOWED=NO > logs/build-release.log 2>&1 \
+            || { grep -E "error:" logs/build-release.log | sort -u | head -30 | while IFS= read -r l; do echo "::error title=release::$l"; done; exit 1; }
+
+      # Logs on the ci-logs branch (Actions logs can't be read from the cloud workspace).
+      - name: Publish logs
+        if: (success() || failure()) && github.event_name == 'push'
+        run: |
+          cd logs
+          git init -q -b ci-logs
+          git config user.name "CI"; git config user.email "ci@users.noreply.github.com"
+          echo "Logs from ${GITHUB_SHA}" > README.md
+          git add -A && git commit -q -m "Logs for ${GITHUB_SHA}"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" ci-logs

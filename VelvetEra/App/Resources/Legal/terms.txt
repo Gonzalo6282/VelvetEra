@@ -1,0 +1,12 @@
+# Terms of Use
+Velvet Era is made by Slice of Life Ltd. Last updated 10 December 2026.
+## The app
+Velvet Era is a planner and habit app. Its routines and tips are general ideas, not medical, dermatological, nutritional or financial advice. Talk to a professional about anything specific to you.
+## Subscriptions
+- Velvet Era Pro is an auto-renewing subscription, weekly or yearly. The yearly plan may start with a free trial.
+- Payment is charged to your Apple Account when you confirm the purchase, or when the free trial ends.
+- It renews automatically unless you cancel at least 24 hours before the end of the current period.
+- Manage or cancel any time in Settings › Apple Account › Subscriptions.
+- Apple's Licensed Application End User License Agreement also applies: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+## Contact
+support@slice-of-life.uk
