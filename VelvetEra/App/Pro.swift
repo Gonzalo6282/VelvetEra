@@ -81,6 +81,15 @@ enum Pro {
 
     static var isActive: Bool { PurchaseManager.shared.isPremium }
 
+    /// `-premium` unlocks Pro for testing and screenshots, never in App Store builds.
+    private static var forcePremium: Bool {
+        #if DEBUG || VETEST
+        ProcessInfo.processInfo.arguments.contains("-premium")
+        #else
+        false
+        #endif
+    }
+
     /// Launch order: analytics, purchases, paywalls (SlicePurchases README).
     static func configure() {
         AppAnalytics.shared.configure(AnalyticsConfig(consentKey: "analyticsEnabled", consentPolicy: .askInEuropeOnly))
@@ -88,7 +97,7 @@ enum Pro {
             revenueCatAPIKey: Keys.value("RevenueCatAPIKey", prefix: "appl_"),
             entitlement: "pro",
             productIDs: [yearlyID, weeklyID],
-            forcePremium: ProcessInfo.processInfo.arguments.contains("-premium")
+            forcePremium: forcePremium
         ))
         PaywallService.shared.onPaywallShown = { placement, paywallID in
             AppAnalytics.shared.log(.paywallShown, ["placement": placement, "paywall_id": paywallID])

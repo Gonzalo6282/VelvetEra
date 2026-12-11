@@ -51,6 +51,7 @@ struct TodayView: View {
                 }
             }
             .padding(.horizontal, 20).padding(.bottom, 24)
+            .readableColumn()
         }
         .background(VelvetColor.bg)
         .navigationTitle("Today")

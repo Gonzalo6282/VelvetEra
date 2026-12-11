@@ -1,0 +1,18 @@
+# Demo photos for App Store screenshots (Unsplash, free license; no faces, no brands). key  unsplash-image-id  page
+board-style     photo-1605450081927-6b40c11c661f  https://unsplash.com/photos/sYLP-Hitwkk
+board-wellness  photo-1763004871583-4183d64096b1  https://unsplash.com/photos/YmaOkRjoBVc
+board-career    photo-1593425546383-260c8b86730b  https://unsplash.com/photos/WmVtCFR1C1g
+board-social    photo-1688437307687-fe226bddfab1  https://unsplash.com/photos/HCFqhYC_Hvw
+board-home      photo-1552558636-f6a8f071c2b3     https://unsplash.com/photos/OZiflZqq0N0
+rust-knit       photo-1773747203295-dc002c421c33  https://unsplash.com/photos/e9W-oPLQOp8
+linen-shirt     photo-1713881587420-113c1c43e28a  https://unsplash.com/photos/S4f4apZd-hA
+black-cami      photo-1519554318711-aaf73ece6ff9  https://unsplash.com/photos/cp-VMJ-mdKs
+knit-trio       photo-1634901581982-6b408cf4226a  https://unsplash.com/photos/eD8ztaw49rg
+blue-jeans      photo-1637069585336-827b298fe84a  https://unsplash.com/photos/aWLTXw6kbDw
+black-jeans     photo-1718252540511-e958742e4165  https://unsplash.com/photos/h6PKsr0wDH4
+mauve-trousers  photo-1789110520406-ebee1a8b4f23  https://unsplash.com/photos/NvPnm0uvvkE
+white-dress     photo-1540459920617-415d62f1f76b  https://unsplash.com/photos/pHA6KL_HpoE
+camel-coat      photo-1691053318576-4bf08315e877  https://unsplash.com/photos/9Pspyy5lEMw
+slingbacks      photo-1789110519431-0a9bf0af5074  https://unsplash.com/photos/BbqotoFK8gA
+silver-heels    photo-1789110519500-00ec76088f81  https://unsplash.com/photos/II0C5gsfxlc
+tan-bag         photo-1713425886143-6ea8c776bf2d  https://unsplash.com/photos/hSv2XVyDSPk

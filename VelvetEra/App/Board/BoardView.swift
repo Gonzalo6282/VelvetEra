@@ -44,6 +44,7 @@ struct BoardView: View {
                 .buttonStyle(.plain)
             }
             .padding(.horizontal, 20).padding(.bottom, 24)
+            .readableColumn()
         }
         .background(VelvetColor.bg)
         .toolbar(.hidden, for: .navigationBar)
@@ -85,7 +86,7 @@ struct BoardView: View {
         Button { pickingFor = section } label: {
             ZStack(alignment: .bottomLeading) {
                 if let data = photos.first(where: { $0.sectionRaw == section.rawValue })?.photo, let img = UIImage(data: data) {
-                    Image(uiImage: img).resizable().scaledToFill()
+                    FillPhoto(image: img)
                 } else {
                     (section == .style ? VelvetColor.rose : (section == .career || section == .social ? VelvetColor.sand : VelvetColor.blush))
                     Image(systemName: "photo.badge.plus").foregroundStyle(VelvetColor.muted).frame(maxWidth: .infinity, maxHeight: .infinity)

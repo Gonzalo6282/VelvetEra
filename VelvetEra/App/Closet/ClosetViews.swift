@@ -13,12 +13,13 @@ struct PiecePhoto: View {
     var body: some View {
         Group {
             if let data = item?.photo, let image = UIImage(data: data) {
-                Image(uiImage: image).resizable().scaledToFill()
+                FillPhoto(image: image)
             } else {
                 ZStack {
                     VelvetColor.sand
                     Image(systemName: "hanger").foregroundStyle(VelvetColor.muted)
                 }
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
             }
         }
         .clipShape(RoundedRectangle(cornerRadius: 10))
@@ -70,6 +71,7 @@ struct ClosetResetView: View {
                 }
             }
             .padding(20)
+            .readableColumn()
         }
         .background(VelvetColor.bg)
         .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { try? context.save(); dismiss() } } }
@@ -221,6 +223,7 @@ struct CapsuleView: View {
                 }
             }
             .padding(20)
+            .readableColumn()
         }
         .background(VelvetColor.bg)
         .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }

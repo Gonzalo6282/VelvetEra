@@ -1,0 +1,51 @@
+name: Screenshots
+
+# Push to the `screenshots` branch to make App Store screenshots (iPhone 6.9" and iPad 13").
+# Results (raw screens, framed screenshots, log) go to the `shots-out` branch.
+on:
+  push:
+    branches: [screenshots]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: screenshots
+  cancel-in-progress: true
+
+jobs:
+  shots:
+    runs-on: macos-26
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Cache Swift packages
+        uses: actions/cache@v4
+        with:
+          path: .spm
+          key: spm-${{ hashFiles('VelvetEra/VelvetEra.xcodeproj/project.pbxproj') }}
+          restore-keys: spm-
+
+      - name: Select Xcode 26.1
+        run: |
+          XC=$(ls -d /Applications/Xcode_26.1*.app | grep -v -i beta | sort -V | tail -1)
+          echo "DEVELOPER_DIR=$XC/Contents/Developer" >> "$GITHUB_ENV"
+
+      - name: Shoot
+        run: zsh VelvetEra/Tools/screenshots/shoot.sh "$RUNNER_TEMP/shots" .spm || true
+
+      - name: Frame
+        run: python3 VelvetEra/Tools/screenshots/frame.py "$RUNNER_TEMP/shots" || true
+
+      - name: Publish
+        if: always()
+        run: |
+          cd "$RUNNER_TEMP/shots"
+          rm -rf photos
+          git init -q -b shots-out
+          git config user.name "CI"; git config user.email "ci@users.noreply.github.com"
+          echo "Screenshots from ${GITHUB_SHA}" > README.md
+          git add -A && git commit -q -m "Screenshots for ${GITHUB_SHA}"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" shots-out

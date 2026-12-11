@@ -18,6 +18,9 @@ struct VelvetEraApp: App {
             container = try! ModelContainer(for: schema, configurations: ModelConfiguration(isStoredInMemoryOnly: true))
         }
         SliceTheme.appDefault = .velvet
+        #if VETEST
+        VelvetDemo.run(context: container.mainContext)
+        #endif
     }
 
     var body: some Scene {

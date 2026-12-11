@@ -10,11 +10,11 @@ struct OnboardingView: View {
     var onDone: () -> Void
 
     @Environment(\.modelContext) private var context
-    @State private var step = 0
-    @State private var name = ""
+    @State private var step = Demo.onboardingStep
+    @State private var name = Demo.isOn ? "Maya" : ""
     @State private var ageRange = "25-34"
-    @State private var scores: [LifeArea: Int] = Dictionary(uniqueKeysWithValues: LifeArea.allCases.map { ($0, 5) })
-    @State private var eraID = Era.all[0].id
+    @State private var scores: [LifeArea: Int] = Demo.isOn ? Demo.scores : Dictionary(uniqueKeysWithValues: LifeArea.allCases.map { ($0, 5) })
+    @State private var eraID = Demo.isOn ? Demo.eraID : Era.all[0].id
     @State private var customEra = ""
     @State private var skin: SkinType = .normal
     @State private var routine: RoutineLevel = .basic
@@ -30,20 +30,24 @@ struct OnboardingView: View {
     }
 
     var body: some View {
-        OnboardingShell(step: step, of: count - 1, showsProgress: step > 0) {
-            switch step {
-            case 0: welcome
-            case 1: about
-            case 2: audit
-            case 3: result
-            case 4: era
-            case 5: skinStep
-            case 6: timeStep
-            case 7: reminderStep
-            default: buildingStep
+        OnboardingShell(step: step, of: count - 1, showsProgress: false) {
+            VStack(alignment: .leading, spacing: 16) {
+                if step > 0 { OnboardingDots(step: step, count: count - 1) }
+                switch step {
+                case 0: welcome
+                case 1: about
+                case 2: audit
+                case 3: result
+                case 4: era
+                case 5: skinStep
+                case 6: timeStep
+                case 7: reminderStep
+                default: buildingStep
+                }
             }
+            .readableColumn(560)
         } footer: {
-            footer
+            VStack(spacing: 8) { footer }.readableColumn(560)
         }
         .background(VelvetColor.bg.ignoresSafeArea())
         .task { await PurchaseManager.shared.loadPlans() }

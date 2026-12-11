@@ -14,7 +14,8 @@ status live in the private repo `Gonzalo6282/VelvetEra-docs`.
 3. **Follow SliceLibrary `RELEASE.md`** before any build or release: products attached to the version,
    `onboarding_end` paywall in Superwall, RevenueCat keys added by the owner, no ads before the first real trial.
 4. The owner signs in to every service and enters every key, password and payment. Never type keys into websites.
-5. Swift 6 / SwiftUI, iOS 18+, iPhone. SwiftData on device; no backend, no account in v1.
+5. Swift 6 / SwiftUI, iOS 18+, iPhone and iPad (content in a readable column on iPad: `readableColumn()`). SwiftData on device; no backend, no account in v1.
+8. App Store screenshots: push to the `screenshots` branch; results land on `shots-out` (see `VelvetEra/Tools/screenshots/`).
 6. Content: our own words, no brands, no medical claims, no weight or diet targets (tests check this).
 7. Commits end with the attribution lines the session gives.
 

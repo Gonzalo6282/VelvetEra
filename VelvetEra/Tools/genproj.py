@@ -46,7 +46,7 @@ app = {
     "SUPPORTS_MACCATALYST": "NO",
     "SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD": "NO",
     "SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD": "NO",
-    "TARGETED_DEVICE_FAMILY": "1",
+    "TARGETED_DEVICE_FAMILY": "1,2",
     "CODE_SIGN_STYLE": "Automatic",
     "ASSETCATALOG_COMPILER_APPICON_NAME": "AppIcon",
     "ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME": "AccentColor",
@@ -55,7 +55,11 @@ app = {
     "INFOPLIST_KEY_CFBundleDisplayName": "Velvet Era",
     "INFOPLIST_KEY_UIApplicationSceneManifest_Generation": "YES",
     "INFOPLIST_KEY_UILaunchScreen_Generation": "YES",
-    "INFOPLIST_KEY_UISupportedInterfaceOrientations": "UIInterfaceOrientationPortrait",
+    "INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone": "UIInterfaceOrientationPortrait",
+    # iPad: every orientation (needed for Split View and Stage Manager).
+    "INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad": "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight",
+    # App Store screenshots: build with VE_TEST_FLAGS=VETEST for the demo mode (app target only).
+    "SWIFT_ACTIVE_COMPILATION_CONDITIONS": "$(inherited) $(VE_TEST_FLAGS)",
     "INFOPLIST_KEY_LSApplicationCategoryType": "public.app-category.lifestyle",
     "INFOPLIST_KEY_UIUserInterfaceStyle": "Light",
     "LD_RUNPATH_SEARCH_PATHS": "$(inherited) @executable_path/Frameworks",

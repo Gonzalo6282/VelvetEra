@@ -39,8 +39,8 @@ struct MeView: View {
             help: SettingsHelp(
                 faqs: [
                     .init("When do the other quarters open?", "Q1 opens when you start. Q2 opens on 1 April, Q3 on 1 July and Q4 on 1 October."),
-                    .init("Are my photos uploaded?", "No. Your vision board and closet photos stay on this iPhone."),
-                    .init("How do I cancel?", "Open Settings › Apple Account › Subscriptions on your iPhone and choose Velvet Era."),
+                    .init("Are my photos uploaded?", "No. Your vision board and closet photos stay on this device."),
+                    .init("How do I cancel?", "Open Settings › Apple Account › Subscriptions and choose Velvet Era."),
                     .init("Can I change my era?", "Yes, in Me › Your plan. Your tasks update straight away."),
                 ],
                 reportTopics: ["My plan", "Tasks", "Closet", "Billing", "Something else"],
@@ -86,6 +86,7 @@ struct MeView: View {
                 }
             }
         }
+        .readableColumn(720)
         .background(VelvetColor.bg)
         .navigationTitle("Me")
         .onDisappear { try? context.save() }

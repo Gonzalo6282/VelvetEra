@@ -9,7 +9,10 @@ enum Tab: Hashable { case today, plan, board, me }
 struct RootView: View {
     @State private var paywalls = PaywallService.shared
     @State private var consent = ConsentPrompt.shared
-    @State private var tab: Tab = .today
+    @State private var tab: Tab = Demo.tab
+    @State private var demoCloset = false
+    @State private var demoCapsule = false
+    @State private var demoEraCard = false
     @AppStorage("onboarded") private var onboarded = false
     @Query private var profiles: [Profile]
     @Environment(\.modelContext) private var context
@@ -43,9 +46,25 @@ struct RootView: View {
         } message: {
             Text("Anonymous usage numbers and crash reports. Never your answers, photos or plan.")
         }
+        .fullScreenCover(isPresented: $demoCloset) { if let profile { NavigationStack { ClosetResetView(profile: profile) } } }
+        .fullScreenCover(isPresented: $demoCapsule) { if let profile { NavigationStack { CapsuleView(profile: profile) } } }
+        .fullScreenCover(isPresented: $demoEraCard) { if let profile { EraCardPreview(profile: profile) } }
         .task {
+            if Demo.isOn { await openDemoScreen(); return }
             try? await Task.sleep(for: .seconds(2))
             if onboarded { ConsentPrompt.shared.askIfNeeded() }
+        }
+    }
+
+    /// App Store screenshots only (Demo is never on in App Store builds).
+    private func openDemoScreen() async {
+        try? await Task.sleep(for: .seconds(1))
+        switch Demo.screen {
+        case "closet"?: demoCloset = true
+        case "capsule"?: demoCapsule = true
+        case "eracard"?: demoEraCard = true
+        case "paywall"?: PaywallService.shared.gate(.settingsUpgrade) {}
+        default: break
         }
     }
 }

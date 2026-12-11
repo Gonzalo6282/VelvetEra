@@ -1,5 +1,6 @@
 import SliceUI
 import SwiftUI
+import UIKit
 
 /// Velvet Era colours (approved mockup, 10 Dec 2026): warm cream, blush and deep rose.
 enum VelvetColor {
@@ -86,5 +87,24 @@ struct Chip: View {
             .padding(.horizontal, 10).padding(.vertical, 5)
             .background(filled ? VelvetColor.blush : VelvetColor.bg, in: Capsule())
             .foregroundStyle(VelvetColor.ink)
+    }
+}
+
+extension View {
+    /// Keeps a screen's content at a comfortable reading width on iPad (and in wide windows),
+    /// centred on the cream background. No effect on iPhone.
+    func readableColumn(_ width: CGFloat = 680) -> some View {
+        frame(maxWidth: width, alignment: .leading).frame(maxWidth: .infinity)
+    }
+}
+
+/// A photo that fills its box and is cropped to it, without pushing the layout wider than the box.
+struct FillPhoto: View {
+    let image: UIImage
+
+    var body: some View {
+        Color.clear
+            .overlay { Image(uiImage: image).resizable().scaledToFill() }
+            .clipped()
     }
 }
