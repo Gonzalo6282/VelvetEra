@@ -48,19 +48,28 @@ struct MeView: View {
             share: SettingsShare(message: "I'm planning my 2027 era with Velvet Era: \(AppLinks.appStore.absoluteString)")
         ) {
             GroupedSection(header: "Your plan") {
-                Picker("Era", selection: $profile.eraID) {
-                    ForEach(Era.all) { Text($0.name).tag($0.id) }
-                    if !profile.customEra.isEmpty { Text(profile.customEra).tag(Era.custom) }
+                LabeledContent("Era") {
+                    Picker("Era", selection: $profile.eraID) {
+                        ForEach(Era.all) { Text($0.name).tag($0.id) }
+                        if !profile.customEra.isEmpty { Text(profile.customEra).tag(Era.custom) }
+                    }
+                    .labelsHidden()
                 }
                 .padding(.horizontal, 16).padding(.vertical, 8)
                 RowDivider()
-                Picker("Time a day", selection: $profile.timeRaw) {
-                    ForEach(DailyTime.allCases) { Text("\($0.rawValue) min").tag($0.rawValue) }
+                LabeledContent("Time a day") {
+                    Picker("Time a day", selection: $profile.timeRaw) {
+                        ForEach(DailyTime.allCases) { Text("\($0.rawValue) min").tag($0.rawValue) }
+                    }
+                    .labelsHidden()
                 }
                 .padding(.horizontal, 16).padding(.vertical, 8)
                 RowDivider()
-                Picker("Skin type", selection: $profile.skinRaw) {
-                    ForEach(SkinType.allCases) { Text($0.title).tag($0.rawValue) }
+                LabeledContent("Skin type") {
+                    Picker("Skin type", selection: $profile.skinRaw) {
+                        ForEach(SkinType.allCases) { Text($0.title).tag($0.rawValue) }
+                    }
+                    .labelsHidden()
                 }
                 .padding(.horizontal, 16).padding(.vertical, 8)
                 RowDivider()

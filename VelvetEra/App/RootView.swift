@@ -39,6 +39,7 @@ struct RootView: View {
         .background(VelvetColor.bg)
         .sheet(item: $paywalls.nativePaywall) { request in
             Pro.paywall(request).onDisappear { request.onClose() }
+                .presentationSizing(.page)
         }
         .alert("Help improve Velvet Era?", isPresented: $consent.isShowing) {
             Button("Allow") { AppAnalytics.shared.setConsent(true) }

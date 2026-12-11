@@ -172,7 +172,7 @@ struct OnboardingView: View {
             Text("Your routine today").font(.subheadline.weight(.semibold)).foregroundStyle(VelvetColor.ink)
             ForEach(RoutineLevel.allCases) { r in
                 OnboardingChoice(icon: r == .none ? "circle" : (r == .basic ? "circle.lefthalf.filled" : "circle.fill"),
-                                 title: Text(r.title), detail: Text(SkincareRoutine.morning(skin, r)),
+                                 title: Text(r.title), detail: r == .none ? Text("We start you with: \(SkincareRoutine.morning(skin, .basic))") : Text(SkincareRoutine.morning(skin, r)),
                                  isSelected: routine == r) { routine = r }
             }
         }
