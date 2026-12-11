@@ -6,8 +6,8 @@ Your answers, life audit, era, plan, ticked tasks, your own tasks, vision board 
 Subscriptions are handled by Apple. We use RevenueCat to check whether your subscription is active. RevenueCat receives an anonymous app user ID and your purchase history from Apple, not your name or email.
 ## Paywalls
 We use Superwall to show subscription screens. It receives the same anonymous ID and which screen you saw.
-## Analytics (only if you allow it)
-If you say yes to "Help improve Velvet Era?", we use Google Firebase to count anonymous usage (for example, which screens are opened) and crash reports. We never send your answers, photos or plan. You can turn this off at any time in Me › Privacy and legal. We do not use an advertising ID and we do not track you across other companies' apps.
+## Analytics
+We use Google Firebase to count anonymous usage (for example, which screens are opened) and to receive crash reports. We never send your answers, photos or plan. In the UK, the European Economic Area and Switzerland we ask "Help improve Velvet Era?" first and send nothing unless you allow it; elsewhere it is on by default. You can turn it off at any time in Me › Privacy and legal. We do not use an advertising ID and we do not track you across other companies' apps.
 ## Notifications
 Reminders are scheduled on your device. Nothing is sent to us.
 ## Your rights
