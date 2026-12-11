@@ -1,7 +1,7 @@
 """Frames raw app screens into App Store screenshots (headline, line, screen) with headless Chrome.
 Usage: python3 frame.py <shots dir>
 Reads <dir>/{iphone,ipad}-raw/<screen>.png and writes <dir>/framed/{iphone,ipad}/NN-<screen>.png
-(iPhone 6.9": 1320 x 2868, iPad 13": 2064 x 2752).
+(iPhone 6.9": 1320 x 2868, iPhone 6.3" (required): 1206 x 2622, iPad 13": 2064 x 2752).
 Rules (from the Vox research): short headline, the first 3 look clearly different, never the word "free"."""
 import os, subprocess, sys
 
@@ -19,9 +19,10 @@ SHOTS = {  # screen: (headline with <em>, line)
     "eracard": ("Share<br><em>your era</em>", "A card for your story, made from your plan"),
 }
 ORDER = ["today", "audit", "era", "plan", "board", "closet", "capsule", "eracard"]
-SIZE = {"iphone": (1320, 2868), "ipad": (2064, 2752)}
+SIZE = {"iphone": (1320, 2868), "iphone63": (1206, 2622), "ipad": (2064, 2752)}
 PARAMS = {
     "iphone": dict(pt=170, px=80, hs=124, ps=50, gap=36, dt=110, dw=1010, r=120, b=12),
+    "iphone63": dict(pt=155, px=72, hs=113, ps=46, gap=33, dt=100, dw=922, r=110, b=11),
     "ipad": dict(pt=140, px=140, hs=128, ps=54, gap=34, dt=96, dw=1480, r=60, b=12),
 }
 
@@ -40,14 +41,15 @@ p{margin-top:%(gap)dpx;font-family:-apple-system,'SF Pro Text','Helvetica Neue',
 .dev img{display:block;width:100%%}
 """
 
-for dev in ("iphone", "ipad"):
+for dev in ("iphone", "iphone63", "ipad"):
     w, h = SIZE[dev]
     out = os.path.join(D, "framed", dev)
     os.makedirs(out, exist_ok=True)
     prm = dict(PARAMS[dev]); prm["b2"] = prm["b"] + 3
     css = CSS % dict(w=w, h=h, **prm)
     for n, name in enumerate(ORDER, 1):
-        img = os.path.join(D, f"{dev}-raw", f"{name}.png")
+        raw = "iphone" if dev.startswith("iphone") else dev
+        img = os.path.join(D, f"{raw}-raw", f"{name}.png")
         if not os.path.exists(img):
             print("missing", img); continue
         head, line = SHOTS[name]
