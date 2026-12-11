@@ -28,10 +28,12 @@ jobs:
           key: spm-${{ hashFiles('VelvetEra/VelvetEra.xcodeproj/project.pbxproj') }}
           restore-keys: spm-
 
-      - name: Select Xcode 26.1
+      # Newest Xcode on the runner: its simulator runtimes are installed (26.1's aren't).
+      - name: Select Xcode
         run: |
-          XC=$(ls -d /Applications/Xcode_26.1*.app | grep -v -i beta | sort -V | tail -1)
+          XC=$(ls -d /Applications/Xcode_26*.app | grep -v -i beta | sort -V | tail -1)
           echo "DEVELOPER_DIR=$XC/Contents/Developer" >> "$GITHUB_ENV"
+          echo "::notice title=Xcode::$(basename "$XC")"
 
       - name: Shoot
         run: zsh VelvetEra/Tools/screenshots/shoot.sh "$RUNNER_TEMP/shots" .spm || true
