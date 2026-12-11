@@ -1,0 +1,135 @@
+started Fri Dec 11 18:01:18 UTC 2026
+photos:       17
+build exit 0
+runtime com.apple.CoreSimulator.SimRuntime.iOS-26-5 | iPhone 17 Pro Max | iPad Pro 13-inch (M5) (16GB)
+com.sliceoflife.velvetera: 17690
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: BB32675F-555C-44ED-9802-2C87C6B7336E (screenID: 1, name: LCD)
+Wrote screenshot to: /Users/runner/work/_temp/shots/iphone-raw/today.png
+shot iphone today
+com.sliceoflife.velvetera: 19198
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: BB32675F-555C-44ED-9802-2C87C6B7336E (screenID: 1, name: LCD)
+Wrote screenshot to: /Users/runner/work/_temp/shots/iphone-raw/audit.png
+shot iphone audit
+com.sliceoflife.velvetera: 20267
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: BB32675F-555C-44ED-9802-2C87C6B7336E (screenID: 1, name: LCD)
+Wrote screenshot to: /Users/runner/work/_temp/shots/iphone-raw/era.png
+shot iphone era
+com.sliceoflife.velvetera: 21258
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: BB32675F-555C-44ED-9802-2C87C6B7336E (screenID: 1, name: LCD)
+Wrote screenshot to: /Users/runner/work/_temp/shots/iphone-raw/plan.png
+shot iphone plan
+com.sliceoflife.velvetera: 22530
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: BB32675F-555C-44ED-9802-2C87C6B7336E (screenID: 1, name: LCD)
+Wrote screenshot to: /Users/runner/work/_temp/shots/iphone-raw/board.png
+shot iphone board
+com.sliceoflife.velvetera: 23883
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: BB32675F-555C-44ED-9802-2C87C6B7336E (screenID: 1, name: LCD)
+Wrote screenshot to: /Users/runner/work/_temp/shots/iphone-raw/closet.png
+shot iphone closet
+com.sliceoflife.velvetera: 24809
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: BB32675F-555C-44ED-9802-2C87C6B7336E (screenID: 1, name: LCD)
+Wrote screenshot to: /Users/runner/work/_temp/shots/iphone-raw/capsule.png
+shot iphone capsule
+com.sliceoflife.velvetera: 25744
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: BB32675F-555C-44ED-9802-2C87C6B7336E (screenID: 1, name: LCD)
+Wrote screenshot to: /Users/runner/work/_temp/shots/iphone-raw/eracard.png
+shot iphone eracard
+com.sliceoflife.velvetera: 27282
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: BB32675F-555C-44ED-9802-2C87C6B7336E (screenID: 1, name: LCD)
+Wrote screenshot to: /Users/runner/work/_temp/shots/iphone-raw/welcome.png
+shot iphone welcome
+com.sliceoflife.velvetera: 28101
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: BB32675F-555C-44ED-9802-2C87C6B7336E (screenID: 1, name: LCD)
+Wrote screenshot to: /Users/runner/work/_temp/shots/iphone-raw/result.png
+shot iphone result
+com.sliceoflife.velvetera: 29571
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: BB32675F-555C-44ED-9802-2C87C6B7336E (screenID: 1, name: LCD)
+Wrote screenshot to: /Users/runner/work/_temp/shots/iphone-raw/skin.png
+shot iphone skin
+com.sliceoflife.velvetera: 30729
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: BB32675F-555C-44ED-9802-2C87C6B7336E (screenID: 1, name: LCD)
+Wrote screenshot to: /Users/runner/work/_temp/shots/iphone-raw/me.png
+shot iphone me
+com.sliceoflife.velvetera: 32055
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: BB32675F-555C-44ED-9802-2C87C6B7336E (screenID: 1, name: LCD)
+Wrote screenshot to: /Users/runner/work/_temp/shots/iphone-raw/paywall.png
+shot iphone paywall
+com.sliceoflife.velvetera: 36244
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: AA3B086B-1A30-4525-98B4-37F5CEDE45B2 (screenID: 1, name: LCD)
+Wrote screenshot to: /Users/runner/work/_temp/shots/ipad-raw/today.png
+shot ipad today
+com.sliceoflife.velvetera: 37124
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: AA3B086B-1A30-4525-98B4-37F5CEDE45B2 (screenID: 1, name: LCD)
+Wrote screenshot to: /Users/runner/work/_temp/shots/ipad-raw/audit.png
+shot ipad audit
+com.sliceoflife.velvetera: 38755
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: AA3B086B-1A30-4525-98B4-37F5CEDE45B2 (screenID: 1, name: LCD)
+Wrote screenshot to: /Users/runner/work/_temp/shots/ipad-raw/era.png
+shot ipad era
+com.sliceoflife.velvetera: 39940
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: AA3B086B-1A30-4525-98B4-37F5CEDE45B2 (screenID: 1, name: LCD)
+Wrote screenshot to: /Users/runner/work/_temp/shots/ipad-raw/plan.png
+shot ipad plan
+com.sliceoflife.velvetera: 40973
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: AA3B086B-1A30-4525-98B4-37F5CEDE45B2 (screenID: 1, name: LCD)
+Wrote screenshot to: /Users/runner/work/_temp/shots/ipad-raw/board.png
+shot ipad board
+com.sliceoflife.velvetera: 42054
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: AA3B086B-1A30-4525-98B4-37F5CEDE45B2 (screenID: 1, name: LCD)
+Wrote screenshot to: /Users/runner/work/_temp/shots/ipad-raw/closet.png
+shot ipad closet
+com.sliceoflife.velvetera: 43210
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: AA3B086B-1A30-4525-98B4-37F5CEDE45B2 (screenID: 1, name: LCD)
+Wrote screenshot to: /Users/runner/work/_temp/shots/ipad-raw/capsule.png
+shot ipad capsule
+com.sliceoflife.velvetera: 44252
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: AA3B086B-1A30-4525-98B4-37F5CEDE45B2 (screenID: 1, name: LCD)
+Wrote screenshot to: /Users/runner/work/_temp/shots/ipad-raw/eracard.png
+shot ipad eracard
+com.sliceoflife.velvetera: 45838
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: AA3B086B-1A30-4525-98B4-37F5CEDE45B2 (screenID: 1, name: LCD)
+Wrote screenshot to: /Users/runner/work/_temp/shots/ipad-raw/welcome.png
+shot ipad welcome
+com.sliceoflife.velvetera: 46728
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: AA3B086B-1A30-4525-98B4-37F5CEDE45B2 (screenID: 1, name: LCD)
+Wrote screenshot to: /Users/runner/work/_temp/shots/ipad-raw/result.png
+shot ipad result
+com.sliceoflife.velvetera: 48320
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: AA3B086B-1A30-4525-98B4-37F5CEDE45B2 (screenID: 1, name: LCD)
+Wrote screenshot to: /Users/runner/work/_temp/shots/ipad-raw/skin.png
+shot ipad skin
+com.sliceoflife.velvetera: 50125
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: AA3B086B-1A30-4525-98B4-37F5CEDE45B2 (screenID: 1, name: LCD)
+Wrote screenshot to: /Users/runner/work/_temp/shots/ipad-raw/me.png
+shot ipad me
+com.sliceoflife.velvetera: 50980
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: AA3B086B-1A30-4525-98B4-37F5CEDE45B2 (screenID: 1, name: LCD)
+Wrote screenshot to: /Users/runner/work/_temp/shots/ipad-raw/paywall.png
+shot ipad paywall
+finished Fri Dec 11 18:26:10 UTC 2026
