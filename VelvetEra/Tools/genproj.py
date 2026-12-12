@@ -128,6 +128,7 @@ p = f"""// !$*UTF8*$!
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+\t\t{uid('storekit_ref')} /* VelvetEra.storekit */ = {{isa = PBXFileReference; lastKnownFileType = text.json.xcstorekit; path = Config/VelvetEra.storekit; sourceTree = "<group>"; }};
 \t\t{I['app_product']} /* VelvetEra.app */ = {{isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = VelvetEra.app; sourceTree = BUILT_PRODUCTS_DIR; }};
 /* End PBXFileReference section */
 
@@ -148,6 +149,7 @@ p = f"""// !$*UTF8*$!
 \t\t\tisa = PBXGroup;
 \t\t\tchildren = (
 \t\t\t\t{I['app_group']} /* App */,
+\t\t\t\t{uid('storekit_ref')} /* VelvetEra.storekit */,
 \t\t\t\t{I['products_group']} /* Products */,
 \t\t\t);
 \t\t\tsourceTree = "<group>";

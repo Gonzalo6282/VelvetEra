@@ -15,6 +15,7 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		434C70E5DA450B56B7988D51 /* VelvetEra.storekit */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstorekit; path = Config/VelvetEra.storekit; sourceTree = "<group>"; };
 		7C8573BE4B3BAF6AF8DCBD29 /* VelvetEra.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = VelvetEra.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
@@ -46,6 +47,7 @@
 			isa = PBXGroup;
 			children = (
 				5933D9065062127A3B5C9AC8 /* App */,
+				434C70E5DA450B56B7988D51 /* VelvetEra.storekit */,
 				FDC5C7C1026845CEA097B480 /* Products */,
 			);
 			sourceTree = "<group>";
