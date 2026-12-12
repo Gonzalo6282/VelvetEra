@@ -18,6 +18,9 @@ status live in the private repo `Gonzalo6282/VelvetEra-docs`.
 8. App Store screenshots: push to the `screenshots` branch; results land on `shots-out` (see `VelvetEra/Tools/screenshots/`).
 6. Content: our own words, no brands, no medical claims, no weight or diet targets (tests check this).
 7. Commits end with the attribution lines the session gives.
+9. **Apple Ads for Velvet Era stay paused.** Never create, switch on or resume a Velvet Era campaign, ad group or
+   keyword until the owner says so in chat for that change (owner's rule, 13 Dec 2026). This also applies to
+   scheduled runs and to the app-ads-daily-review skill: report, don't activate.
 
 ## Free and Pro
 
