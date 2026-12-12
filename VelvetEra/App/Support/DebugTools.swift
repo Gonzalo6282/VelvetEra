@@ -50,7 +50,7 @@ struct DebugTestSection: View {
         let trigger = UNTimeIntervalNotificationTrigger(timeInterval: 5, repeats: false)
         try? await UNUserNotificationCenter.current().add(
             UNNotificationRequest(identifier: "velvet.debugTest", content: content, trigger: trigger))
-        status = "Sent. Lock the phone or go to the Home Screen within 5 seconds to see it."
+        status = "Sent. It shows in 5 seconds, in the app or on the Lock Screen."
     }
 
     private func refresh() {

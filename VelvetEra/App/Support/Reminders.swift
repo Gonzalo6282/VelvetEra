@@ -5,6 +5,11 @@ import UserNotifications
 enum Reminders {
     static let dailyID = "velvet.daily"
 
+    /// Lets reminders show as a banner while the app is open (iOS hides them otherwise).
+    static func showWhileOpen() {
+        UNUserNotificationCenter.current().delegate = ForegroundBanner.shared
+    }
+
     static func requestPermission() async -> Bool {
         (try? await UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound, .badge])) ?? false
     }
@@ -31,5 +36,15 @@ enum Reminders {
         content.body = String(localized: "Nothing to do if you're staying. To cancel, go to Settings › Apple Account › Subscriptions.")
         let trigger = UNTimeIntervalNotificationTrigger(timeInterval: (Double(days) * 24 - 36) * 3_600, repeats: false)
         UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: "velvet.trialReminder", content: content, trigger: trigger))
+    }
+}
+
+/// Shows Velvet Era's own reminders as a banner when they arrive with the app open.
+final class ForegroundBanner: NSObject, UNUserNotificationCenterDelegate, Sendable {
+    static let shared = ForegroundBanner()
+
+    func userNotificationCenter(_ center: UNUserNotificationCenter, willPresent notification: UNNotification)
+        async -> UNNotificationPresentationOptions {
+        [.banner, .list, .sound]
     }
 }

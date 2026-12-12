@@ -8,6 +8,7 @@ struct VelvetEraApp: App {
 
     init() {
         Pro.configure()
+        Reminders.showWhileOpen()
         // On-device store for v1. iCloud sync (CloudKit) comes with SliceStorage.
         let schema = Schema(Store.models)
         let config = ModelConfiguration("VelvetEra", schema: schema, cloudKitDatabase: .none)
