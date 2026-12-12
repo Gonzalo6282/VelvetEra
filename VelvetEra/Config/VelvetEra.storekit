@@ -1,0 +1,95 @@
+{
+  "identifier" : "6E1D3C52-7A4B-4F1E-9C2A-5B8D0F3E7A11",
+  "nonRenewingSubscriptions" : [
+
+  ],
+  "products" : [
+
+  ],
+  "settings" : {
+    "_failTransactionsEnabled" : false,
+    "_locale" : "en_US",
+    "_storefront" : "USA",
+    "_storeKitErrors" : [
+
+    ]
+  },
+  "subscriptionGroups" : [
+    {
+      "id" : "22689468",
+      "localizations" : [
+        {
+          "description" : "",
+          "displayName" : "Velvet Era Pro",
+          "locale" : "en_US"
+        }
+      ],
+      "name" : "Velvet Era Pro",
+      "subscriptions" : [
+        {
+          "adHocOffers" : [
+
+          ],
+          "codeOffers" : [
+
+          ],
+          "displayPrice" : "34.99",
+          "familyShareable" : false,
+          "groupNumber" : 1,
+          "internalID" : "6845735776",
+          "introductoryOffer" : {
+            "internalID" : "A1F0C7E2-3B44-4D7E-8E61-2C9B5D0A4F31",
+            "paymentMode" : "free",
+            "subscriptionPeriod" : "P3D"
+          },
+          "localizations" : [
+            {
+              "description" : "Your full year plan, every task, closet and capsule.",
+              "displayName" : "Velvet Era Pro: Yearly",
+              "locale" : "en_US"
+            }
+          ],
+          "productID" : "com.sliceoflife.velvetera.pro.yearly",
+          "recurringSubscriptionPeriod" : "P1Y",
+          "referenceName" : "Pro Yearly",
+          "subscriptionGroupID" : "22689468",
+          "type" : "RecurringSubscription",
+          "winbackOffers" : [
+
+          ]
+        },
+        {
+          "adHocOffers" : [
+
+          ],
+          "codeOffers" : [
+
+          ],
+          "displayPrice" : "5.99",
+          "familyShareable" : false,
+          "groupNumber" : 2,
+          "internalID" : "6845736826",
+          "localizations" : [
+            {
+              "description" : "Your full year plan, every task, closet and capsule.",
+              "displayName" : "Velvet Era Pro: Weekly",
+              "locale" : "en_US"
+            }
+          ],
+          "productID" : "com.sliceoflife.velvetera.pro.weekly",
+          "recurringSubscriptionPeriod" : "P1W",
+          "referenceName" : "Pro Weekly",
+          "subscriptionGroupID" : "22689468",
+          "type" : "RecurringSubscription",
+          "winbackOffers" : [
+
+          ]
+        }
+      ]
+    }
+  ],
+  "version" : {
+    "major" : 4,
+    "minor" : 0
+  }
+}
