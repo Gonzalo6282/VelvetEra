@@ -186,11 +186,15 @@ enum Pro {
 
     // MARK: Rating
 
-    /// Apple's rating pop-up at happy moments, at most once per version.
+    /// Apple's rating pop-up at three happy moments in three places, at most once per app version
+    /// (SliceRating), and iOS shows it at most 3 times a year:
+    /// 1. Today: the 3rd day she ticks off her whole list.
+    /// 2. Vision board: she shares her era card (at least 14 days after ask 1).
+    /// 3. Plan › Closet: she finishes choosing her era capsule outfits (at least 30 days after ask 2).
     static let rating = RatingPrompt(steps: [
         RatingStep(after: .init("dayComplete"), count: 3),
-        RatingStep(after: .init("eraCardShared")),
-        RatingStep(after: .init("dayComplete"), count: 14, daysSinceLastAsk: 30),
+        RatingStep(after: .init("eraCardShared"), daysSinceLastAsk: 14),
+        RatingStep(after: .init("capsuleDone"), daysSinceLastAsk: 30),
     ], keyPrefix: "velvetRating")
 
     static func happyMoment(_ id: String) {

@@ -246,8 +246,10 @@ struct CapsuleView: View {
     }
 
     private func choose(_ outfit: Outfit, keep: Bool) {
+        let finishing = decided.count + 1 >= outfits.count && (keep || keptCount > 0)
         context.insert(OutfitChoice(outfitID: outfit.id, kept: keep))
         try? context.save()
         if keep { AppAnalytics.shared.log(.outfitKept) }
+        if finishing { Pro.happyMoment("capsuleDone") }
     }
 }

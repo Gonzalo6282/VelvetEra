@@ -94,6 +94,9 @@ struct MeView: View {
                         .padding(.horizontal, 16).padding(.vertical, 8)
                 }
             }
+            #if DEBUG
+            DebugTestSection()
+            #endif
         }
         .readableColumn(720)
         .background(VelvetColor.bg)
