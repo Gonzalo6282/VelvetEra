@@ -29,7 +29,7 @@ struct PiecePhoto: View {
 
 /// Q1 task: sort keep / donate / sell, then add only your 12 favourite keeps.
 struct ClosetResetView: View {
-    let profile: Profile
+    @Bindable var profile: Profile
 
     @Environment(\.modelContext) private var context
     @Environment(\.dismiss) private var dismiss
@@ -49,9 +49,9 @@ struct ClosetResetView: View {
                 Text("Sort everything into three piles. Then add only your 12 favourite keeps. No need to photograph your whole closet.")
                     .foregroundStyle(VelvetColor.muted)
                 HStack(spacing: 8) {
-                    pile("Keep", count: profile.keepCount) { profile.keepCount += 1 }
-                    pile("Donate", count: profile.donateCount) { profile.donateCount += 1 }
-                    pile("Sell", count: profile.sellCount) { profile.sellCount += 1 }
+                    pile("Keep", count: $profile.keepCount)
+                    pile("Donate", count: $profile.donateCount)
+                    pile("Sell", count: $profile.sellCount)
                 }
                 HStack {
                     Text("Your 12 favourites").font(.system(.title3, design: .serif).weight(.semibold))
@@ -87,10 +87,11 @@ struct ClosetResetView: View {
         .sheet(isPresented: $showCapsule) { NavigationStack { CapsuleView(profile: profile) } }
     }
 
-    private func pile(_ title: String, count: Int, add: @escaping () -> Void) -> some View {
-        Button(action: add) {
+    /// Tap the pile to add one; the − in the corner takes one away (shown once there's something to take).
+    private func pile(_ title: String, count: Binding<Int>) -> some View {
+        Button { count.wrappedValue += 1 } label: {
             VStack(spacing: 2) {
-                Text("\(count)").font(.velvetTitle(24))
+                Text("\(count.wrappedValue)").font(.velvetTitle(24))
                 Text("\(title) +").font(.caption).foregroundStyle(VelvetColor.muted)
             }
             .frame(maxWidth: .infinity).padding(.vertical, 12)
@@ -98,7 +99,31 @@ struct ClosetResetView: View {
         }
         .buttonStyle(.plain)
         .foregroundStyle(VelvetColor.ink)
-        .accessibilityLabel("\(title): \(count). Add one")
+        .overlay(alignment: .topLeading) {
+            if count.wrappedValue > 0 {
+                Button { count.wrappedValue -= 1 } label: {
+                    Image(systemName: "minus")
+                        .font(.caption.weight(.bold))
+                        .foregroundStyle(VelvetColor.accent)
+                        .frame(width: 26, height: 26)
+                        .background(VelvetColor.bg, in: Circle())
+                        .frame(width: 44, height: 44)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel("Take one off \(title)")
+            }
+        }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("\(title): \(count.wrappedValue)")
+        .accessibilityHint("Swipe up to add one, down to take one away")
+        .accessibilityAdjustableAction { direction in
+            switch direction {
+            case .increment: count.wrappedValue += 1
+            case .decrement: if count.wrappedValue > 0 { count.wrappedValue -= 1 }
+            @unknown default: break
+            }
+        }
     }
 
     private func filled(_ item: ClosetItem) -> some View {
@@ -167,7 +192,7 @@ struct ClosetResetView: View {
 
 /// Q2: outfits made by rules from her pieces; Keep or Skip each. Opens 1 April, preview before.
 struct CapsuleView: View {
-    let profile: Profile
+    @Bindable var profile: Profile
 
     @Environment(\.modelContext) private var context
     @Environment(\.dismiss) private var dismiss
