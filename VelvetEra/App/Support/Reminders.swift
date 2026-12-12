@@ -32,8 +32,8 @@ enum Reminders {
     /// 36 hours before the trial ends (Apple needs cancellations at least 24 hours before renewal).
     static func scheduleTrialReminder(days: Int) {
         let content = UNMutableNotificationContent()
-        content.title = String(localized: "Your Velvet Era trial ends tomorrow")
-        content.body = String(localized: "Nothing to do if you're staying. To cancel, go to Settings › Apple Account › Subscriptions.")
+        content.title = String(localized: "Your free trial ends tomorrow")
+        content.body = String(localized: "We hope you're loving your Velvet Era ✨")
         let trigger = UNTimeIntervalNotificationTrigger(timeInterval: (Double(days) * 24 - 36) * 3_600, repeats: false)
         UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: "velvet.trialReminder", content: content, trigger: trigger))
     }

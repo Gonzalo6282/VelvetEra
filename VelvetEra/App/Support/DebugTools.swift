@@ -43,9 +43,9 @@ struct DebugTestSection: View {
         }
         let content = UNMutableNotificationContent()
         content.title = daily ? String(localized: "Maya, your list for today is ready")
-                              : String(localized: "Your Velvet Era trial ends tomorrow")
+                              : String(localized: "Your free trial ends tomorrow")
         content.body = daily ? String(localized: "A few small things for the woman you're becoming.")
-                             : String(localized: "Nothing to do if you're staying. To cancel, go to Settings › Apple Account › Subscriptions.")
+                             : String(localized: "We hope you're loving your Velvet Era ✨")
         content.sound = .default
         let trigger = UNTimeIntervalNotificationTrigger(timeInterval: 5, repeats: false)
         try? await UNUserNotificationCenter.current().add(

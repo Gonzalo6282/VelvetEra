@@ -24,10 +24,6 @@ struct OnboardingView: View {
 
     private let count = 9
     private var focus: [LifeArea] { PlanInputs(scores: scores).focusAreas }
-    private var priceLine: String {
-        PurchaseManager.shared.plans.first(where: \.isYearly).map { String(localized: "Full plan from \($0.price)/year") }
-            ?? String(localized: "Full plan with a yearly subscription")
-    }
 
     var body: some View {
         OnboardingShell(step: step, of: count - 1, showsProgress: false) {
@@ -68,7 +64,6 @@ struct OnboardingView: View {
                 stepLine(3, "A plan, quarter by quarter")
             }
             .padding(.top, 8)
-            Text(priceLine).font(.footnote).foregroundStyle(VelvetColor.muted).padding(.top, 8)
         }
     }
 

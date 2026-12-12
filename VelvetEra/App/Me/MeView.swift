@@ -49,11 +49,22 @@ struct MeView: View {
         ) {
             GroupedSection(header: "Your plan") {
                 LabeledContent("Era") {
-                    Picker("Era", selection: $profile.eraID) {
-                        ForEach(Era.all) { Text($0.name).tag($0.id) }
-                        if !profile.customEra.isEmpty { Text(profile.customEra).tag(Era.custom) }
+                    // A menu with a one-line label: long era names shrink instead of wrapping under the row.
+                    Menu {
+                        Picker("Era", selection: $profile.eraID) {
+                            ForEach(Era.all) { Text($0.name).tag($0.id) }
+                            if !profile.customEra.isEmpty { Text(profile.customEra).tag(Era.custom) }
+                        }
+                    } label: {
+                        HStack(spacing: 4) {
+                            Text(profile.era.name)
+                                .lineLimit(1).minimumScaleFactor(0.7)
+                            Image(systemName: "chevron.up.chevron.down").font(.caption2.weight(.semibold))
+                        }
+                        .foregroundStyle(VelvetColor.accent)
                     }
-                    .labelsHidden()
+                    .accessibilityLabel("Era")
+                    .accessibilityValue(profile.era.name)
                 }
                 .padding(.horizontal, 16).padding(.vertical, 8)
                 RowDivider()

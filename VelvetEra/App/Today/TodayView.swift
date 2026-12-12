@@ -53,6 +53,13 @@ struct TodayView: View {
             .padding(.horizontal, 20).padding(.bottom, 24)
             .readableColumn()
         }
+        .scrollDismissesKeyboard(.interactively)
+        .toolbar {
+            ToolbarItemGroup(placement: .keyboard) {
+                Spacer()
+                Button("Done") { addFocused = false }
+            }
+        }
         .background(VelvetColor.bg)
         .navigationTitle("Today")
         .toolbar(.hidden, for: .navigationBar)
@@ -183,6 +190,12 @@ struct TodayView: View {
                 .focused($addFocused)
                 .submitLabel(.done)
                 .onSubmit(add)
+                .onChange(of: addFocused) { _, focused in
+                    // Own tasks are Pro: free users see the paywall instead of a keyboard they can't use.
+                    guard focused, !Pro.isActive else { return }
+                    addFocused = false
+                    PaywallService.shared.gate(.taskLimit) { addFocused = true }
+                }
                 .padding(.horizontal, 14).frame(height: 48)
                 .overlay(RoundedRectangle(cornerRadius: 16).strokeBorder(VelvetColor.rose, style: StrokeStyle(lineWidth: 1.5, dash: [5])))
             Button("Add", action: add)
@@ -214,6 +227,7 @@ struct TodayView: View {
 
     private func add() {
         let title = draft.trimmingCharacters(in: .whitespaces)
+        addFocused = false
         guard !title.isEmpty else { return }
         PaywallService.shared.gate(.taskLimit) {
             context.insert(CustomTask(title: title, dayKey: key))
