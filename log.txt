@@ -1,0 +1,25 @@
+started Mon Dec 14 14:04:01 UTC 2026
+photos:       17
+build exit 0
+runtime com.apple.CoreSimulator.SimRuntime.iOS-26-5 | iPhone 17 Pro Max | iPad Pro 13-inch (M5) (16GB)
+com.sliceoflife.velvetera: 28573
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: DEB670FC-CAB0-4110-9928-54603A176DCC (screenID: 1, name: LCD)
+Wrote screenshot to: /Users/runner/work/_temp/shots/iphone-raw/widgets.png
+shot iphone widgets
+com.sliceoflife.velvetera: 30109
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: DEB670FC-CAB0-4110-9928-54603A176DCC (screenID: 1, name: LCD)
+Wrote screenshot to: /Users/runner/work/_temp/shots/iphone-raw/widgetguide.png
+shot iphone widgetguide
+com.sliceoflife.velvetera: 34060
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: 64C86C12-034B-4745-926F-8605604BFFDC (screenID: 1, name: LCD)
+Wrote screenshot to: /Users/runner/work/_temp/shots/ipad-raw/widgets.png
+shot ipad widgets
+com.sliceoflife.velvetera: 35781
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: 64C86C12-034B-4745-926F-8605604BFFDC (screenID: 1, name: LCD)
+Wrote screenshot to: /Users/runner/work/_temp/shots/ipad-raw/widgetguide.png
+shot ipad widgetguide
+finished Mon Dec 14 14:27:40 UTC 2026
