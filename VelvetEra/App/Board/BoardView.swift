@@ -57,13 +57,14 @@ struct BoardView: View {
                 if let old = photos.first(where: { $0.sectionRaw == section.rawValue }) { context.delete(old) }
                 context.insert(BoardPhoto(section: section, photo: data))
                 try? context.save()
+                WidgetSync.publish(context, photoChanged: true)
                 pickerItem = nil
                 pickingFor = nil
             }
         }
         .alert("This week's line", isPresented: $editingLine) {
             TextField("A line to live by", text: $profile.boardLine)
-            Button("Save") { try? context.save() }
+            Button("Save") { try? context.save(); WidgetSync.publish(context) }
         }
         .sheet(isPresented: $showCloset) { NavigationStack { ClosetResetView(profile: profile) } }
         .sheet(isPresented: $showCapsule) { NavigationStack { CapsuleView(profile: profile) } }

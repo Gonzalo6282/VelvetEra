@@ -16,6 +16,7 @@ struct RootView: View {
     @AppStorage("onboarded") private var onboarded = false
     @Query private var profiles: [Profile]
     @Environment(\.modelContext) private var context
+    @Environment(\.scenePhase) private var scenePhase
 
     private var profile: Profile? { profiles.first }
 
@@ -37,6 +38,16 @@ struct RootView: View {
             }
         }
         .background(VelvetColor.bg)
+        // Widgets: save ticks made on them when the app opens, and hand them fresh data when it closes.
+        .onChange(of: scenePhase) { _, phase in
+            switch phase {
+            case .active: WidgetSync.refresh(context)
+            case .background: WidgetSync.publish(context)
+            default: break
+            }
+        }
+        .task { WidgetSync.refresh(context) }
+        .onChange(of: onboarded) { _, done in if done { WidgetSync.publish(context) } }
         .sheet(item: $paywalls.nativePaywall) { request in
             Pro.paywall(request).onDisappear { request.onClose() }
                 .presentationSizing(.page)

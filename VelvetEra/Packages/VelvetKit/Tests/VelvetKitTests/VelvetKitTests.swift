@@ -127,3 +127,41 @@ private func date(_ y: Int, _ m: Int, _ d: Int) -> Date {
         #expect(CapsuleBuilder.outfits(from: pieces, limit: 4).count == 4)
     }
 }
+
+@Suite struct WidgetSnapshotTests {
+    private func snapshot(pro: Bool) -> WidgetSnapshot {
+        WidgetSnapshot(name: "Maya", eraID: "soft_life", customEra: "", boardLine: "Line", inputs: PlanInputs(),
+                       startedAt: date(2027, 1, 1), isPro: pro, done: [:],
+                       custom: ["2027-01-05": [.init(id: "custom-1", title: "Call mum")]])
+    }
+
+    @Test func freeShowsThreeTasksAndCountsTheRest() {
+        let day = snapshot(pro: false).day(on: date(2027, 1, 5), calendar: utc)
+        #expect(day.tasks.count == DailyPlan.freeTaskCount)
+        #expect(day.lockedCount == DailyTime.fifteen.taskCount - DailyPlan.freeTaskCount)
+    }
+
+    @Test func proShowsFullListAndOwnTasks() {
+        let day = snapshot(pro: true).day(on: date(2027, 1, 5), calendar: utc)
+        #expect(day.tasks.count == DailyTime.fifteen.taskCount + 1)
+        #expect(day.tasks.last?.task.title == "Call mum")
+        #expect(day.lockedCount == 0)
+    }
+
+    @Test func toggleTicksUnticksAndRemembersForTheApp() {
+        var s = snapshot(pro: true)
+        let first = s.day(on: date(2027, 1, 5), calendar: utc).tasks[0].id
+        s.toggle(taskID: first, dayKey: "2027-01-05")
+        #expect(s.day(on: date(2027, 1, 5), calendar: utc).doneCount == 1)
+        #expect(s.day(on: date(2027, 1, 5), calendar: utc).streak == 1)
+        s.toggle(taskID: first, dayKey: "2027-01-05")
+        #expect(s.day(on: date(2027, 1, 5), calendar: utc).doneCount == 0)
+        #expect(s.pending == [.init(dayKey: "2027-01-05", taskID: first, done: false)])
+    }
+
+    @Test func roundTripsAsJSON() throws {
+        let s = snapshot(pro: true)
+        let back = try JSONDecoder().decode(WidgetSnapshot.self, from: JSONEncoder().encode(s))
+        #expect(back == s)
+    }
+}

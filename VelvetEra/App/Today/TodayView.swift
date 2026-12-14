@@ -218,6 +218,7 @@ struct TodayView: View {
             UIImpactFeedbackGenerator(style: .light).impactOccurred()
         }
         try? context.save()
+        WidgetSync.publish(context)
         if doneCount == visible.count, !visible.isEmpty {
             AppAnalytics.shared.log(.dayComplete, ["count": visible.count])
             Pro.happyMoment("dayComplete")
@@ -232,6 +233,7 @@ struct TodayView: View {
         PaywallService.shared.gate(.taskLimit) {
             context.insert(CustomTask(title: title, dayKey: key))
             try? context.save()
+            WidgetSync.publish(context)
             AppAnalytics.shared.log(.customTaskAdded)
             draft = ""
             addFocused = false
@@ -242,6 +244,7 @@ struct TodayView: View {
         guard let item = custom.first(where: { "custom-" + $0.id.uuidString == task.id }) else { return }
         context.delete(item)
         try? context.save()
+        WidgetSync.publish(context)
     }
 
     /// The `streak_7` offer: free users only, at most once a week.

@@ -12,17 +12,49 @@
 		4D910BC88FB69C05807AE5BC /* SlicePurchases in Frameworks */ = {isa = PBXBuildFile; productRef = BA041348B513BB7EC3E68968 /* SlicePurchases */; };
 		6C92B91CBC81CC23E489EA60 /* SliceAnalytics in Frameworks */ = {isa = PBXBuildFile; productRef = A6A1EAAA8BC1B1E467A82D5E /* SliceAnalytics */; };
 		4BD743EBCB34F7F94E14FF4C /* SliceRating in Frameworks */ = {isa = PBXBuildFile; productRef = ED3BD8266FA70E0C5D4028DE /* SliceRating */; };
+		819CB56177120FFEBECA48D0 /* VelvetKit in Frameworks */ = {isa = PBXBuildFile; productRef = BE2823EF884402CFC84D50D0 /* VelvetKit */; };
+		753F978716B01987077FCDFC /* VelvetWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 836516575C8A37DFA79C1C12 /* VelvetWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		6CCCD6FFF049079C8B7751BD = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 192B147801C059E69E0DA847 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 569ECDF7F75C1F08E0288B3B;
+			remoteInfo = VelvetWidgets;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		FBCA8D506E9C6CAB64B120E5 = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			name = "Embed Foundation Extensions";
+			files = (
+				753F978716B01987077FCDFC /* VelvetWidgets.appex in Embed Foundation Extensions */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		434C70E5DA450B56B7988D51 /* VelvetEra.storekit */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstorekit; path = Config/VelvetEra.storekit; sourceTree = "<group>"; };
 		7C8573BE4B3BAF6AF8DCBD29 /* VelvetEra.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = VelvetEra.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		836516575C8A37DFA79C1C12 /* VelvetWidgets.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = VelvetWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		5933D9065062127A3B5C9AC8 /* App */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = App;
+			sourceTree = "<group>";
+		};
+		A45B7447A7D3D6D10812350A /* Widgets */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Widgets;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -40,6 +72,14 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		80CC20DD821BD9029383F7B7 = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				819CB56177120FFEBECA48D0 /* VelvetKit in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -47,6 +87,7 @@
 			isa = PBXGroup;
 			children = (
 				5933D9065062127A3B5C9AC8 /* App */,
+				A45B7447A7D3D6D10812350A /* Widgets */,
 				434C70E5DA450B56B7988D51 /* VelvetEra.storekit */,
 				FDC5C7C1026845CEA097B480 /* Products */,
 			);
@@ -56,6 +97,7 @@
 			isa = PBXGroup;
 			children = (
 				7C8573BE4B3BAF6AF8DCBD29 /* VelvetEra.app */,
+				836516575C8A37DFA79C1C12 /* VelvetWidgets.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -70,10 +112,12 @@
 				7CCDCCE5DBFC6EA725BFFD91 /* Sources */,
 				7B3C0BFFBFF26147A4B7F766 /* Frameworks */,
 				655CD733EE156C8CA7C5C3A7 /* Resources */,
+				FBCA8D506E9C6CAB64B120E5 /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				79FF9945EF4015F0F9E3A0FB /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				5933D9065062127A3B5C9AC8 /* App */,
@@ -89,6 +133,29 @@
 			productName = VelvetEra;
 			productReference = 7C8573BE4B3BAF6AF8DCBD29 /* VelvetEra.app */;
 			productType = "com.apple.product-type.application";
+		};
+		569ECDF7F75C1F08E0288B3B /* VelvetWidgets */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 550E314252AA9512706DEB56 /* Build configuration list for PBXNativeTarget "VelvetWidgets" */;
+			buildPhases = (
+				50865173D400FEE9582B0E33 /* Sources */,
+				80CC20DD821BD9029383F7B7 /* Frameworks */,
+				F5B04403F56241375B427444 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				A45B7447A7D3D6D10812350A /* Widgets */,
+			);
+			name = VelvetWidgets;
+			packageProductDependencies = (
+				BE2823EF884402CFC84D50D0 /* VelvetKit */,
+			);
+			productName = VelvetWidgets;
+			productReference = 836516575C8A37DFA79C1C12 /* VelvetWidgets.appex */;
+			productType = "com.apple.product-type.app-extension";
 		};
 /* End PBXNativeTarget section */
 
@@ -119,12 +186,20 @@
 			projectRoot = "";
 			targets = (
 				9E7C59B6EBF4EF5402A19643 /* VelvetEra */,
+				569ECDF7F75C1F08E0288B3B /* VelvetWidgets */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
 		655CD733EE156C8CA7C5C3A7 = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F5B04403F56241375B427444 = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -141,7 +216,22 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		50865173D400FEE9582B0E33 = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		79FF9945EF4015F0F9E3A0FB /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 569ECDF7F75C1F08E0288B3B /* VelvetWidgets */;
+			targetProxy = 6CCCD6FFF049079C8B7751BD /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		2BBCDA835FDF3D1CC8AFDF6F /* Debug */ = {
@@ -190,6 +280,7 @@
 				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = "NO";
 				TARGETED_DEVICE_FAMILY = "1,2";
 				CODE_SIGN_STYLE = "Automatic";
+				CODE_SIGN_ENTITLEMENTS = "Config/VelvetEra.entitlements";
 				ASSETCATALOG_COMPILER_APPICON_NAME = "AppIcon";
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = "AccentColor";
 				GENERATE_INFOPLIST_FILE = "YES";
@@ -203,7 +294,7 @@
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.lifestyle";
 				INFOPLIST_KEY_UIUserInterfaceStyle = "Light";
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
-				MARKETING_VERSION = "1.0";
+				MARKETING_VERSION = "1.1";
 				CURRENT_PROJECT_VERSION = "1";
 				SWIFT_EMIT_LOC_STRINGS = "YES";
 			};
@@ -221,6 +312,7 @@
 				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = "NO";
 				TARGETED_DEVICE_FAMILY = "1,2";
 				CODE_SIGN_STYLE = "Automatic";
+				CODE_SIGN_ENTITLEMENTS = "Config/VelvetEra.entitlements";
 				ASSETCATALOG_COMPILER_APPICON_NAME = "AppIcon";
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = "AccentColor";
 				GENERATE_INFOPLIST_FILE = "YES";
@@ -234,9 +326,51 @@
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.lifestyle";
 				INFOPLIST_KEY_UIUserInterfaceStyle = "Light";
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
-				MARKETING_VERSION = "1.0";
+				MARKETING_VERSION = "1.1";
 				CURRENT_PROJECT_VERSION = "1";
 				SWIFT_EMIT_LOC_STRINGS = "YES";
+			};
+			name = Release;
+		};
+		B654692C09B9B58045838782 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_NAME = "VelvetWidgets";
+				PRODUCT_BUNDLE_IDENTIFIER = "com.sliceoflife.velvetera.widgets";
+				SDKROOT = "iphoneos";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				TARGETED_DEVICE_FAMILY = "1,2";
+				CODE_SIGN_STYLE = "Automatic";
+				CODE_SIGN_ENTITLEMENTS = "Config/Widgets.entitlements";
+				GENERATE_INFOPLIST_FILE = "YES";
+				INFOPLIST_FILE = "Config/Widgets-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "Velvet Era";
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
+				SKIP_INSTALL = "YES";
+				MARKETING_VERSION = "1.1";
+				CURRENT_PROJECT_VERSION = "1";
+				SWIFT_EMIT_LOC_STRINGS = "NO";
+			};
+			name = Debug;
+		};
+		704674494987D74B6293B799 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_NAME = "VelvetWidgets";
+				PRODUCT_BUNDLE_IDENTIFIER = "com.sliceoflife.velvetera.widgets";
+				SDKROOT = "iphoneos";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				TARGETED_DEVICE_FAMILY = "1,2";
+				CODE_SIGN_STYLE = "Automatic";
+				CODE_SIGN_ENTITLEMENTS = "Config/Widgets.entitlements";
+				GENERATE_INFOPLIST_FILE = "YES";
+				INFOPLIST_FILE = "Config/Widgets-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "Velvet Era";
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
+				SKIP_INSTALL = "YES";
+				MARKETING_VERSION = "1.1";
+				CURRENT_PROJECT_VERSION = "1";
+				SWIFT_EMIT_LOC_STRINGS = "NO";
 			};
 			name = Release;
 		};
@@ -257,6 +391,15 @@
 			buildConfigurations = (
 				4A7A70D553B38A4ABD64BD53 /* Debug */,
 				052C977AC3B5CFE50996AFD6 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		550E314252AA9512706DEB56 /* Build configuration list for PBXNativeTarget "VelvetWidgets" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B654692C09B9B58045838782 /* Debug */,
+				704674494987D74B6293B799 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
@@ -305,6 +448,10 @@
 			isa = XCSwiftPackageProductDependency;
 			package = FE38C52ACB79BF3F017539E6 /* XCRemoteSwiftPackageReference "SliceLibrary" */;
 			productName = SliceRating;
+		};
+		BE2823EF884402CFC84D50D0 /* VelvetKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = VelvetKit;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};
