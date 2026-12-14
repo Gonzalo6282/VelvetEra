@@ -130,7 +130,7 @@ struct LockScreenPreview: View {
             StreakInlineContent(entry: entry)
                 .font(.system(size: 15, weight: .semibold))
                 .lineLimit(1)
-            Text(Date.now, format: .dateTime.hour().minute())
+            Text(clock)
                 .font(.system(size: 84, weight: .bold, design: .rounded))
                 .monospacedDigit()
                 .minimumScaleFactor(0.7)
@@ -150,13 +150,19 @@ struct LockScreenPreview: View {
         }
         .foregroundStyle(.white)
         .padding(.top, 34).padding(.horizontal, 18)
-        .frame(width: 300, height: 360)
+        .frame(width: 300, height: 310)
         .background(wallpaper)
         .clipShape(RoundedRectangle(cornerRadius: 40, style: .continuous))
         .shadow(color: WColor.ink.opacity(0.18), radius: 16, y: 8)
         .allowsHitTesting(false)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("Preview of the Velvet Era Lock Screen widgets")
+    }
+
+    /// The time as a Lock Screen shows it (no AM/PM); 9:41 in App Store screenshots.
+    private var clock: String {
+        if Demo.isOn { return "9:41" }
+        return Date.now.formatted(.dateTime.hour(.defaultDigits(amPM: .omitted)).minute())
     }
 
     @ViewBuilder private var wallpaper: some View {
@@ -208,11 +214,16 @@ struct WidgetShowcase: View {
     @State private var entry: VelvetEntry = .sample
 
     var body: some View {
-        VStack(spacing: 28) {
-            LockScreenPreview(entry: entry)
-            WidgetHomePreview(entry: entry)
+        GeometryReader { geo in
+            // Drawn at iPhone widget size (about 340 x 690 pt), then scaled to fill the screen.
+            let scale = min(geo.size.width / 380, geo.size.height / 720)
+            VStack(spacing: 28) {
+                LockScreenPreview(entry: entry)
+                WidgetHomePreview(entry: entry)
+            }
+            .scaleEffect(scale)
+            .frame(width: geo.size.width, height: geo.size.height)
         }
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(
             RadialGradient(colors: [WColor.blush, WColor.bg], center: .top, startRadius: 40, endRadius: 700)
                 .ignoresSafeArea())
