@@ -14,6 +14,7 @@ struct RootView: View {
     @State private var demoCapsule = false
     @State private var demoEraCard = false
     @State private var demoWidgets = false
+    @State private var demoWidgetGuide = false
     @AppStorage("onboarded") private var onboarded = false
     @Query private var profiles: [Profile]
     @Environment(\.modelContext) private var context
@@ -63,6 +64,7 @@ struct RootView: View {
         .fullScreenCover(isPresented: $demoCapsule) { if let profile { NavigationStack { CapsuleView(profile: profile) } } }
         .fullScreenCover(isPresented: $demoEraCard) { if let profile { EraCardPreview(profile: profile) } }
         .fullScreenCover(isPresented: $demoWidgets) { WidgetShowcase() }
+        .fullScreenCover(isPresented: $demoWidgetGuide) { NavigationStack { WidgetGuideView() } }
         .task {
             if Demo.isOn { await openDemoScreen(); return }
             try? await Task.sleep(for: .seconds(2))
@@ -78,6 +80,7 @@ struct RootView: View {
         case "capsule"?: demoCapsule = true
         case "eracard"?: demoEraCard = true
         case "widgets"?: demoWidgets = true
+        case "widgetguide"?: demoWidgetGuide = true
         case "paywall"?: PaywallService.shared.gate(.settingsUpgrade) {}
         default: break
         }
