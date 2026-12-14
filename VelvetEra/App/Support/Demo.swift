@@ -31,7 +31,7 @@ enum Demo {
 
 #if VETEST
 /// App Store screenshots: fills an empty install with Maya's plan, then opens one screen.
-/// Screens: welcome, about, audit, result, era, skin, today, plan, board, me, closet, capsule, eracard, paywall.
+/// Screens: welcome, about, audit, result, era, skin, today, plan, board, me, closet, capsule, eracard, widgets, paywall.
 /// Photos come from Documents/demo-photos (copied in by Tools/screenshots/shoot.sh).
 @MainActor
 enum VelvetDemo {

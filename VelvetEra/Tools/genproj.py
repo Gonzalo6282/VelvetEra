@@ -14,7 +14,7 @@ I = {k: uid(k) for k in """
 project main_group products_group app_group app_target app_product app_sources app_frameworks app_resources
 pkg_kit pkg_slice prod_kit bf_kit proj_cfgs proj_debug proj_release app_cfgs app_debug app_release
 widget_group widget_target widget_product widget_sources widget_frameworks widget_resources app_embed embed_file
-dep proxy prod_kit_w bf_kit_w widget_cfgs widget_debug widget_release
+dep proxy prod_kit_w bf_kit_w widget_cfgs widget_debug widget_release shared_group
 """.split()}
 for p in SLICE_PRODUCTS:
     I["prod_" + p] = uid("prod_" + p)
@@ -177,6 +177,11 @@ p = f"""// !$*UTF8*$!
 \t\t\tpath = App;
 \t\t\tsourceTree = "<group>";
 \t\t}};
+\t\t{I['shared_group']} /* Shared */ = {{
+\t\t\tisa = PBXFileSystemSynchronizedRootGroup;
+\t\t\tpath = Shared;
+\t\t\tsourceTree = "<group>";
+\t\t}};
 \t\t{I['widget_group']} /* Widgets */ = {{
 \t\t\tisa = PBXFileSystemSynchronizedRootGroup;
 \t\t\tpath = Widgets;
@@ -195,6 +200,7 @@ p = f"""// !$*UTF8*$!
 \t\t\tchildren = (
 \t\t\t\t{I['app_group']} /* App */,
 \t\t\t\t{I['widget_group']} /* Widgets */,
+\t\t\t\t{I['shared_group']} /* Shared */,
 \t\t\t\t{uid('storekit_ref')} /* VelvetEra.storekit */,
 \t\t\t\t{I['products_group']} /* Products */,
 \t\t\t);
@@ -228,6 +234,7 @@ p = f"""// !$*UTF8*$!
 \t\t\t);
 \t\t\tfileSystemSynchronizedGroups = (
 \t\t\t\t{I['app_group']} /* App */,
+\t\t\t\t{I['shared_group']} /* Shared */,
 \t\t\t);
 \t\t\tname = VelvetEra;
 \t\t\tpackageProductDependencies = (
@@ -250,6 +257,7 @@ p = f"""// !$*UTF8*$!
 \t\t\t);
 \t\t\tfileSystemSynchronizedGroups = (
 \t\t\t\t{I['widget_group']} /* Widgets */,
+\t\t\t\t{I['shared_group']} /* Shared */,
 \t\t\t);
 \t\t\tname = VelvetWidgets;
 \t\t\tpackageProductDependencies = (

@@ -52,6 +52,11 @@
 			path = App;
 			sourceTree = "<group>";
 		};
+		AEEC8F836BACCC7A0A80DA48 /* Shared */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Shared;
+			sourceTree = "<group>";
+		};
 		A45B7447A7D3D6D10812350A /* Widgets */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = Widgets;
@@ -88,6 +93,7 @@
 			children = (
 				5933D9065062127A3B5C9AC8 /* App */,
 				A45B7447A7D3D6D10812350A /* Widgets */,
+				AEEC8F836BACCC7A0A80DA48 /* Shared */,
 				434C70E5DA450B56B7988D51 /* VelvetEra.storekit */,
 				FDC5C7C1026845CEA097B480 /* Products */,
 			);
@@ -121,6 +127,7 @@
 			);
 			fileSystemSynchronizedGroups = (
 				5933D9065062127A3B5C9AC8 /* App */,
+				AEEC8F836BACCC7A0A80DA48 /* Shared */,
 			);
 			name = VelvetEra;
 			packageProductDependencies = (
@@ -148,6 +155,7 @@
 			);
 			fileSystemSynchronizedGroups = (
 				A45B7447A7D3D6D10812350A /* Widgets */,
+				AEEC8F836BACCC7A0A80DA48 /* Shared */,
 			);
 			name = VelvetWidgets;
 			packageProductDependencies = (

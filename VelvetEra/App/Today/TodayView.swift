@@ -17,6 +17,8 @@ struct TodayView: View {
     @State private var draft = ""
     @State private var outfitShift = 0
     @State private var showCloset = false
+    @State private var showWidgetGuide = false
+    @AppStorage("widgetCardSeen") private var widgetCardSeen = false
     @AppStorage("lastStreakOffer") private var lastStreakOffer = 0.0
     @FocusState private var addFocused: Bool
 
@@ -42,6 +44,10 @@ struct TodayView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 14) {
                 header
+                if !widgetCardSeen, !Demo.isOn {
+                    WidgetNewsCard(open: { widgetCardSeen = true; showWidgetGuide = true },
+                                   close: { withAnimation { widgetCardSeen = true } })
+                }
                 if quarter == .q1 { closetBanner }
                 if quarter >= .q2, let outfit = todaysOutfit { outfitCard(outfit) }
                 VStack(spacing: 8) {
@@ -54,6 +60,13 @@ struct TodayView: View {
             .readableColumn()
         }
         .scrollDismissesKeyboard(.interactively)
+        .sheet(isPresented: $showWidgetGuide) {
+            NavigationStack {
+                WidgetGuideView().toolbar {
+                    ToolbarItem(placement: .confirmationAction) { Button("Done") { showWidgetGuide = false } }
+                }
+            }
+        }
         .toolbar {
             ToolbarItemGroup(placement: .keyboard) {
                 Spacer()

@@ -6,6 +6,11 @@ on:
   push:
     branches: [screenshots]
   workflow_dispatch:
+    inputs:
+      shots:
+        description: "Only these screens (space separated), e.g. widgets"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -36,6 +41,8 @@ jobs:
           echo "::notice title=Xcode::$(basename "$XC")"
 
       - name: Shoot
+        env:
+          SHOTS: ${{ inputs.shots }}
         run: zsh VelvetEra/Tools/screenshots/shoot.sh "$RUNNER_TEMP/shots" .spm || true
 
       - name: Frame

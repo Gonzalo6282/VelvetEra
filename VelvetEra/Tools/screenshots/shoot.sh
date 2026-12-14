@@ -2,11 +2,12 @@
 # App Store screenshots for Velvet Era: builds the demo app (VE_TEST_FLAGS=VETEST), then shoots every
 # screen on the biggest iPhone (6.9") and the 13" iPad simulators.
 # Usage (from the repo root): zsh VelvetEra/Tools/screenshots/shoot.sh <out dir> [spm dir]
+# SHOTS="widgets today" limits the run to those screens.
 # Writes <out>/{iphone,ipad}-raw/<screen>.png and <out>/log.txt.
 OUT=${1:?out dir}; SPM=${2:-.spm}
 mkdir -p $OUT; LOG=$OUT/log.txt; echo "started $(date)" > $LOG
 HERE=${0:A:h}
-SCREENS=(today audit era plan board closet capsule eracard welcome result skin me paywall)
+SCREENS=(${=SHOTS:-today audit era plan board closet capsule eracard widgets welcome result skin me paywall})
 BUNDLE=com.sliceoflife.velvetera
 
 # Photos (Unsplash) into $OUT/photos.

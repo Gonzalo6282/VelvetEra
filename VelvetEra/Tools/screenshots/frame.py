@@ -17,8 +17,9 @@ SHOTS = {  # screen: (headline with <em>, line)
     "closet":  ("Reset your closet<br><em>to 12 favourites</em>", "Keep, donate or sell, then add only what you love"),
     "capsule": ("Outfits from<br><em>what you own</em>", "Your era capsule, built from your 12 pieces"),
     "eracard": ("Share<br><em>your era</em>", "A card for your story, made from your plan"),
+    "widgets": ("Your glow up on<br><em>your Lock Screen</em>", "Tick tasks from your Home Screen and keep your streak in sight"),
 }
-ORDER = ["today", "audit", "era", "plan", "board", "closet", "capsule", "eracard"]
+ORDER = ["today", "widgets", "audit", "era", "plan", "board", "closet", "capsule", "eracard"]
 SIZE = {"iphone": (1320, 2868), "iphone63": (1206, 2622), "ipad": (2064, 2752)}
 PARAMS = {
     "iphone": dict(pt=170, px=80, hs=124, ps=50, gap=36, dt=110, dw=1010, r=120, b=12),

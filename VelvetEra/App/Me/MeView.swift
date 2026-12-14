@@ -89,6 +89,12 @@ struct MeView: View {
                 }
                 .buttonStyle(.plain)
             }
+            GroupedSection(header: "Widgets") {
+                NavigationLink { WidgetGuideView() } label: {
+                    Row(icon: "square.grid.2x2", title: "Add widgets", showsChevron: true)
+                }
+                .buttonStyle(.plain)
+            }
             GroupedSection(header: "Reminder") {
                 Toggle("Daily reminder", isOn: Binding(get: { profile.remindersOn }, set: { on in
                     profile.remindersOn = on
