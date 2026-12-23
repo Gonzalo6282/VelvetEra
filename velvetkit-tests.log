@@ -1,0 +1,74 @@
+Building for debugging...
+[0/7] /Users/runner/work/VelvetEra/VelvetEra/VelvetEra/Packages/VelvetKit/.build/arm64-apple-macosx/debug/VelvetKitPackageTests.derived/runner.swift
+[1/7] Write sources
+[4/7] Write swift-version--3A98693DF01E6000.txt
+[6/13] Compiling VelvetKit Profile.swift
+[7/13] Compiling VelvetKit Quarter.swift
+[8/13] Emitting module VelvetKit
+[9/13] Compiling VelvetKit Capsule.swift
+[10/13] Compiling VelvetKit DailyPlan.swift
+[11/13] Compiling VelvetKit Era.swift
+[12/15] Compiling VelvetKit TaskContent.swift
+[13/15] Compiling VelvetKit WidgetShared.swift
+[14/17] Emitting module VelvetKitTests
+[15/17] Compiling VelvetKitTests VelvetKitTests.swift
+[16/19] Compiling VelvetKitPackageTests runner.swift
+[17/19] Emitting module VelvetKitPackageTests
+[17/19] Write Objects.LinkFileList
+[18/19] Linking VelvetKitPackageTests
+Build complete! (15.49s)
+Test Suite 'All tests' started at 2026-12-23 14:55:28.611.
+Test Suite 'All tests' passed at 2026-12-23 14:55:28.615.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.004) seconds
+◇ Test run started.
+↳ Testing Library Version: 1400
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite ProfileTests started.
+◇ Suite StreakTests started.
+◇ Suite WidgetSnapshotTests started.
+◇ Suite DailyPlanTests started.
+◇ Suite CalendarTests started.
+◇ Suite CapsuleTests started.
+◇ Test focusAreasAreTheThreeLowest() started.
+◇ Test tiesKeepAuditOrder() started.
+◇ Test everyTimeOptionFills() started.
+◇ Test rotatesDayToDay() started.
+◇ Test todayNotDoneYetKeepsYesterdaysStreak() started.
+◇ Test countsBackFromToday() started.
+◇ Test focusAreasComeFirstAndQuarterTaskLeads() started.
+◇ Test noWeightOrBrandWords() started.
+◇ Test countMatchesTimeAndSkincareFramesTheDay() started.
+◇ Test toggleTicksUnticksAndRemembersForTheApp() started.
+◇ Test decemberStartPlansNextYear() started.
+◇ Test midYearStartUsesThisYear() started.
+◇ Test freeShowsThreeTasksAndCountsTheRest() started.
+◇ Test buildsRuleBasedOutfits() started.
+◇ Test proShowsFullListAndOwnTasks() started.
+◇ Test noShoesNoOutfits() started.
+◇ Test respectsLimit() started.
+◇ Test roundTripsAsJSON() started.
+✔ Test focusAreasAreTheThreeLowest() passed after 0.003 seconds.
+✔ Test tiesKeepAuditOrder() passed after 0.003 seconds.
+✔ Test rotatesDayToDay() passed after 0.003 seconds.
+✔ Test todayNotDoneYetKeepsYesterdaysStreak() passed after 0.003 seconds.
+✔ Test countsBackFromToday() passed after 0.003 seconds.
+✔ Test focusAreasComeFirstAndQuarterTaskLeads() passed after 0.003 seconds.
+✔ Test countMatchesTimeAndSkincareFramesTheDay() passed after 0.003 seconds.
+✔ Test midYearStartUsesThisYear() passed after 0.003 seconds.
+✔ Test decemberStartPlansNextYear() passed after 0.003 seconds.
+✔ Test freeShowsThreeTasksAndCountsTheRest() passed after 0.003 seconds.
+✔ Test noWeightOrBrandWords() passed after 0.003 seconds.
+✔ Test toggleTicksUnticksAndRemembersForTheApp() passed after 0.003 seconds.
+✔ Test buildsRuleBasedOutfits() passed after 0.003 seconds.
+✔ Test respectsLimit() passed after 0.003 seconds.
+✔ Test proShowsFullListAndOwnTasks() passed after 0.003 seconds.
+✔ Test noShoesNoOutfits() passed after 0.003 seconds.
+✔ Test roundTripsAsJSON() passed after 0.003 seconds.
+✔ Suite StreakTests passed after 0.004 seconds.
+✔ Suite ProfileTests passed after 0.004 seconds.
+✔ Suite CalendarTests passed after 0.004 seconds.
+✔ Suite CapsuleTests passed after 0.004 seconds.
+✔ Suite WidgetSnapshotTests passed after 0.004 seconds.
+✔ Test everyTimeOptionFills() passed after 0.005 seconds.
+✔ Suite DailyPlanTests passed after 0.005 seconds.
+✔ Test run with 18 tests in 6 suites passed after 0.006 seconds.
