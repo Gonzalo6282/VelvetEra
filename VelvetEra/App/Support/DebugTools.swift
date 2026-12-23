@@ -20,6 +20,12 @@ struct DebugTestSection: View {
             button("sparkles", "Record a finished day") { Pro.happyMoment("dayComplete"); refresh() }
             RowDivider()
             button("arrow.counterclockwise", "Reset rating schedule") { resetRating(); refresh() }
+            RowDivider()
+            button("sparkles.rectangle.stack", "Show new-year era card on Today") {
+                UserDefaults.standard.set(false, forKey: "newYearCardSeen")
+                UserDefaults.standard.set(true, forKey: "debugNewYearCard")
+                status = "Open Today: the new-year card is there until you open or close it."
+            }
             VStack(alignment: .leading, spacing: 4) {
                 if !status.isEmpty { Text(status) }
                 Text(ratingInfo)

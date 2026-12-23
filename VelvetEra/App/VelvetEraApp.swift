@@ -4,6 +4,7 @@ import SwiftUI
 
 @main
 struct VelvetEraApp: App {
+    @UIApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
     let container: ModelContainer
 
     init() {

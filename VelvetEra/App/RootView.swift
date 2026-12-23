@@ -9,6 +9,7 @@ enum Tab: Hashable { case today, plan, board, me }
 struct RootView: View {
     @State private var paywalls = PaywallService.shared
     @State private var consent = ConsentPrompt.shared
+    @State private var quick = QuickActions.shared
     @State private var tab: Tab = Demo.tab
     @State private var demoCloset = false
     @State private var demoCapsule = false
@@ -43,11 +44,18 @@ struct RootView: View {
         // Widgets: save ticks made on them when the app opens, and hand them fresh data when it closes.
         .onChange(of: scenePhase) { _, phase in
             switch phase {
-            case .active: WidgetSync.refresh(context)
-            case .background: WidgetSync.publish(context)
+            case .active:
+                WidgetSync.refresh(context)
+                QuickActions.install(onboarded: onboarded, isPro: Pro.isActive)
+            case .background:
+                WidgetSync.publish(context)
+                QuickActions.install(onboarded: onboarded, isPro: Pro.isActive)
             default: break
             }
         }
+        // Quick actions: both open Today; TodayView takes "Add a task" from there.
+        .onChange(of: quick.pending) { _, action in openQuickAction(action) }
+        .onAppear { openQuickAction(quick.pending) }
         .task { WidgetSync.refresh(context) }
         .onChange(of: onboarded) { _, done in if done { WidgetSync.publish(context) } }
         .sheet(item: $paywalls.nativePaywall) { request in
@@ -69,6 +77,15 @@ struct RootView: View {
             if Demo.isOn { await openDemoScreen(); return }
             try? await Task.sleep(for: .seconds(2))
             if onboarded { ConsentPrompt.shared.askIfNeeded() }
+        }
+    }
+
+    private func openQuickAction(_ action: QuickAction?) {
+        guard let action, onboarded else { return }
+        tab = .today
+        if action == .today {
+            quick.pending = nil
+            AppAnalytics.shared.log(.quickAction, ["action": "today"])
         }
     }
 

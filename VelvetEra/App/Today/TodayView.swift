@@ -19,6 +19,11 @@ struct TodayView: View {
     @State private var showCloset = false
     @State private var showWidgetGuide = false
     @AppStorage("widgetCardSeen") private var widgetCardSeen = false
+    @AppStorage("newYearCardSeen") private var newYearCardSeen = false
+    /// Debug builds only (Me › Testing): show the new-year card before January.
+    @AppStorage("debugNewYearCard") private var debugNewYearCard = false
+    @State private var showEraPicker = false
+    @State private var quick = QuickActions.shared
     @AppStorage("lastStreakOffer") private var lastStreakOffer = 0.0
     @FocusState private var addFocused: Bool
 
@@ -40,11 +45,23 @@ struct TodayView: View {
     private var doneCount: Int { visible.filter { doneToday.contains($0.id) }.count }
     private var streak: Int { Streak.current(doneDays: Set(done.map(\.dayKey)), today: now) }
 
+    private var showNewYearCard: Bool {
+        !newYearCardSeen && !Demo.isOn && (NewYear.isEraMoment(profile) || debugNewYearCard)
+    }
+
     var body: some View {
+        ScrollViewReader { proxy in
         ScrollView {
             VStack(alignment: .leading, spacing: 14) {
                 header
-                if !widgetCardSeen, !Demo.isOn {
+                if showNewYearCard {
+                    NewYearCard(year: calendar.year,
+                                open: {
+                                    newYearCardSeen = true; debugNewYearCard = false; showEraPicker = true
+                                    AppAnalytics.shared.log(.newYearEraOpened)
+                                },
+                                close: { withAnimation { newYearCardSeen = true; debugNewYearCard = false } })
+                } else if !widgetCardSeen, !Demo.isOn {
                     WidgetNewsCard(open: { widgetCardSeen = true; showWidgetGuide = true },
                                    close: { withAnimation { widgetCardSeen = true } })
                 }
@@ -53,13 +70,30 @@ struct TodayView: View {
                 VStack(spacing: 8) {
                     ForEach(visible) { task in taskRow(task) }
                     if lockedCount > 0 { lockedRow }
-                    addRow
+                    addRow.id("addRow")
                 }
             }
             .padding(.horizontal, 20).padding(.bottom, 24)
             .readableColumn()
         }
         .scrollDismissesKeyboard(.interactively)
+        // Quick action "Add a task": scroll to the field and open the keyboard.
+        .task(id: quick.pending) {
+            guard quick.pending == .addTask else { return }
+            quick.pending = nil
+            AppAnalytics.shared.log(.quickAction, ["action": "add_task"])
+            try? await Task.sleep(for: .milliseconds(450))
+            withAnimation { proxy.scrollTo("addRow", anchor: .bottom) }
+            addFocused = true
+        }
+        }
+        .sheet(isPresented: $showEraPicker) {
+            NavigationStack {
+                EraPickerSheet(profile: profile).toolbar {
+                    ToolbarItem(placement: .confirmationAction) { Button("Done") { showEraPicker = false } }
+                }
+            }
+        }
         .sheet(isPresented: $showWidgetGuide) {
             NavigationStack {
                 WidgetGuideView().toolbar {

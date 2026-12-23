@@ -47,6 +47,10 @@ enum Event: String, AnalyticsEventType {
     case eraCardShared = "era_card_shared"
     case closetPieceAdded = "closet_piece_added"
     case outfitKept = "outfit_kept"
+    /// 1.2: she opened the era picker from the new-year card on Today.
+    case newYearEraOpened = "new_year_era_opened"
+    /// 1.2: a Home Screen quick action ("today" or "add_task").
+    case quickAction = "quick_action"
     /// The App Store returned no products: nobody can buy (RELEASE.md). Must stay at zero.
     case productsMissing = "products_missing"
 }

@@ -67,7 +67,7 @@ app = {
     "INFOPLIST_KEY_LSApplicationCategoryType": "public.app-category.lifestyle",
     "INFOPLIST_KEY_UIUserInterfaceStyle": "Light",
     "LD_RUNPATH_SEARCH_PATHS": "$(inherited) @executable_path/Frameworks",
-    "MARKETING_VERSION": "1.1",
+    "MARKETING_VERSION": "1.2",
     "CURRENT_PROJECT_VERSION": "1",
     "SWIFT_EMIT_LOC_STRINGS": "YES",
 }
